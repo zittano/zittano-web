@@ -11,3 +11,10 @@ Aprobado por Belu 17/12/2026. Piezas de código: 1080x1920 30fps, cairocffi + ff
 
 ## REGLA DE DAMERO (Belu, 17/12/2026 — sagrada)
 El grid de IG alterna SIEMPRE placa/carrusel y video, nunca dos iguales pegados. Un reel lleva showReelOnFeed:true SOLO si entre él y el último video del grid hay una placa/carrusel; los demás van showReelOnFeed:false (salen igual en la pestaña Reels). Si hay placas aprobadas en el Mother, intercalar horarios: placa → reel → placa → reel.
+
+## ACTRIZ ZITTANO (consistencia de personaje — Belu 17/12/2026)
+La protagonista de los reels cine es SIEMPRE la misma: assets/actriz_zittano.png (referencia). En Higgsfield, subir esa imagen como "Referencia" antes de generar cada escena con personas, y arrancar el prompt con "The same woman from the reference image, identical face and long brown hair". Verificar caras en los fotogramas antes de montar.
+## GENERACIONES GRATIS (truco)
+El regalito 🎁 de la barra superior de Higgsfield tiene ofertas con generaciones GRATIS por modelo (ej. Happy Wan 3, Taiju 2, Nano Banana 10): reclamarlas ANTES de gastar créditos y activar el toggle "Usar generación gratuita". El primer upscale a 1080p del día es gratis; cada 6 borradores (480p, 15 cr) regalan otro, hasta 5/día.
+## DESCARGA DE CLIPS (Chrome bloquea descargas múltiples)
+Los clips viven en https://d8j0ntlcm91z4.cloudfront.net/user_.../hf_*.mp4 (URL pública, sacarla de los <video> de "Mis generaciones"). Navegar el tab a la URL del clip e inyectar un botón que haga fetch+blob+a.download, y clickearlo con un click real: una descarga por navegación. Después device_stage_files desde Downloads.
