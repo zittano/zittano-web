@@ -8,3 +8,6 @@ Aprobado por Belu 17/12/2026. Piezas de código: 1080x1920 30fps, cairocffi + ff
 - Metricool blogId 7429217, IG+FB: instagramData {type:REEL, isAiGenerated:true}, facebookData {type:REEL, title}, publicationDate timezone America/Argentina/Buenos_Aires. Horarios: 12:30 apellido, 15:30 útil, 18:00 tercero.
 - Captions: skill voz-zittano. Apellido lleva firstCommentText pidiendo apellidos.
 - Regla de oro: NADA se programa sin el DALE de Belu (mostrar videos + captions antes).
+
+## REGLA DE DAMERO (Belu, 17/12/2026 — sagrada)
+El grid de IG alterna SIEMPRE placa/carrusel y video, nunca dos iguales pegados. Un reel lleva showReelOnFeed:true SOLO si entre él y el último video del grid hay una placa/carrusel; los demás van showReelOnFeed:false (salen igual en la pestaña Reels). Si hay placas aprobadas en el Mother, intercalar horarios: placa → reel → placa → reel.
