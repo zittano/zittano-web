@@ -1,0 +1,60 @@
+[
+ {
+  "tag": "NUEVO CAPÍTULO",
+  "lineas": [
+   "YA SOS",
+   "CIUDADANO."
+  ],
+  "dorada": "Y AHORA?",
+  "bajada": "El acta reconocida es el principio. Este es el orden de lo que viene después.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 1 DE 4",
+  "lineas": [
+   "PRIMERO, EL"
+  ],
+  "dorada": "CODICE FISCALE",
+  "bajada": "Tu CUIL italiano. Lo necesitás para casi todo lo que sigue: trámites, pasaporte, vida en Italia. Es el primer paso, siempre.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 2 DE 4",
+  "lineas": [
+   "DESPUÉS,",
+   "EL REGISTRO"
+  ],
+  "dorada": "AIRE",
+  "bajada": "El registro de italianos que viven afuera. Sin AIRE al día, el consulado no te da turno para el pasaporte. Es el paso que todos se saltean.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 3 DE 4",
+  "lineas": [
+   "TU DOCUMENTO",
+   "EUROPEO:"
+  ],
+  "dorada": "LA CIE",
+  "bajada": "La carta de identidad italiana. Para vivir, trabajar o moverte por Europa como un italiano más.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 4 DE 4",
+  "lineas": [
+   "EL PREMIO",
+   "FINAL:"
+  ],
+  "dorada": "EL PASAPORTE",
+  "bajada": "El pasaporte que abre Europa sin visas ni filas de extranjeros. Con los pasos anteriores hechos, sale rápido.",
+  "cta": false
+ },
+ {
+  "tag": "ZITTANO",
+  "lineas": [
+   "TE ACOMPAÑAMOS"
+  ],
+  "dorada": "EN CADA PASO",
+  "bajada": "CF, AIRE, CIE y pasaporte: los hacemos por vos, en orden y sin vueltas. Escribinos y seguimos tu caso.",
+  "cta": true
+ }
+]

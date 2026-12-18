@@ -1,0 +1,62 @@
+[
+ {
+  "tag": "LO QUE TODOS REPITEN",
+  "lineas": [
+   "4 MITOS DE LA",
+   "CIUDADANÍA"
+  ],
+  "dorada": "ITALIANA",
+  "bajada": "Los escuchamos todos los días. Deslizá y fijate cuál te contaron a vos.",
+  "cta": false
+ },
+ {
+  "tag": "MITO 1",
+  "lineas": [
+   "“MI NONNO SE",
+   "HIZO ARGENTINO,"
+  ],
+  "dorada": "DA IGUAL”",
+  "bajada": "No da igual: la naturalización puede cortar la cadena. La clave está en la fecha en que se naturalizó. Hay que mirar el papel, no la anécdota.",
+  "cta": false
+ },
+ {
+  "tag": "MITO 2",
+  "lineas": [
+   "“POR SER MUJER,",
+   "MI NONNA"
+  ],
+  "dorada": "NO TRANSMITE”",
+  "bajada": "Las mujeres también transmiten. Hay una fecha clave, 1948, que cambia el camino, pero no cierra la puerta.",
+  "cta": false
+ },
+ {
+  "tag": "MITO 3",
+  "lineas": [
+   "“TENGO EL",
+   "APELLIDO,",
+   "CON ESO"
+  ],
+  "dorada": "ALCANZA”",
+  "bajada": "El apellido es la pista, no la prueba. Lo que vale es la cadena de actas completa, del nonno hasta vos.",
+  "cta": false
+ },
+ {
+  "tag": "MITO 4",
+  "lineas": [
+   "“ES IMPOSIBLE,",
+   "TARDAN AÑOS"
+  ],
+  "dorada": "Y NO SALE”",
+  "bajada": "Sale. Con la carpeta bien armada desde el principio, el trámite camina. Lo que atrasa años son los errores evitables.",
+  "cta": false
+ },
+ {
+  "tag": "ZITTANO",
+  "lineas": [
+   "CUÁL TE"
+  ],
+  "dorada": "CONTARON A VOS?",
+  "bajada": "Contanos tu caso por WhatsApp y lo miramos en serio, con las actas sobre la mesa.",
+  "cta": true
+ }
+]

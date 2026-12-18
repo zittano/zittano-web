@@ -1,0 +1,67 @@
+[
+ {
+  "tag": "EL CAMINO, PASO A PASO",
+  "lineas": [
+   "DEL BARCO AL"
+  ],
+  "dorada": "PASAPORTE",
+  "bajada": "Así se reconstruye una ciudadanía italiana de punta a punta. Guardalo: es el mapa completo.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 1 DE 5",
+  "lineas": [
+   "TODO ARRANCA",
+   "CON EL ACTA"
+  ],
+  "dorada": "DEL NONNO",
+  "bajada": "El acta de nacimiento de tu antepasado, en su comune en Italia. Nosotros la buscamos por vos, aunque solo sepas el apellido.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 2 DE 5",
+  "lineas": [
+   "DESPUÉS,",
+   "LAS ACTAS"
+  ],
+  "dorada": "ARGENTINAS",
+  "bajada": "Nacimientos, casamientos y defunciones de toda la cadena, de tu nonno hasta vos. Acá aparecen los errores de tinta: Giuseppe que se volvió José.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 3 DE 5",
+  "lineas": [
+   "CORRECCIONES"
+  ],
+  "dorada": "Y DETALLES",
+  "bajada": "Cada error entre actas se corrige antes de presentar. Es la parte que más carpetas frena cuando se hace sin experiencia.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 4 DE 5",
+  "lineas": [
+   "TRADUCCIONES Y"
+  ],
+  "dorada": "LEGALIZACIONES",
+  "bajada": "Traductor público, legalizaciones y apostillas. Todo tiene que llegar al consulado en el formato exacto que piden.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 5 DE 5",
+  "lineas": [
+   "Y AL FINAL,"
+  ],
+  "dorada": "LA PRESENTACIÓN",
+  "bajada": "Carpeta completa, turno y presentación. De ahí salís con tu reconocimiento en marcha: ciudadano italiano.",
+  "cta": false
+ },
+ {
+  "tag": "ZITTANO",
+  "lineas": [
+   "ARRANCAMOS"
+  ],
+  "dorada": "CON LA TUYA?",
+  "bajada": "Hacemos todo el camino por vos, estés donde estés de Argentina. Desde 2014, más de 16.700 carpetas.",
+  "cta": true
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "tag": "PRIMEROS PASOS",
+  "lineas": [
+   "SOS HIJO O NIETO",
+   "DE ITALIANO."
+  ],
+  "dorada": "POR DÓNDE EMPIEZO?",
+  "bajada": "Guardá esto: son los 4 papeles básicos para arrancar tu carpeta de ciudadanía.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 1",
+  "lineas": [
+   "LA PARTIDA",
+   "ITALIANA DEL"
+  ],
+  "dorada": "NONNO",
+  "bajada": "La partida de nacimiento de tu abuelo o tu papá, del comune donde nació. Es el punto de partida de toda la carpeta.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 2",
+  "lineas": [
+   "LAS PARTIDAS",
+   "DE TODA"
+  ],
+  "dorada": "LA LÍNEA",
+  "bajada": "Nacimientos, matrimonios y defunciones, de tu antepasado italiano hasta vos. Un error en un nombre y se traba todo.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 3",
+  "lineas": [
+   "EL CERTIFICADO",
+   "DE NO"
+  ],
+  "dorada": "NATURALIZACIÓN",
+  "bajada": "Muestra si tu antepasado italiano se hizo ciudadano argentino y cuándo. Sin este papel, la carpeta no está completa.",
+  "cta": false
+ },
+ {
+  "tag": "PASO 4",
+  "lineas": [
+   "APOSTILLAS",
+   "Y"
+  ],
+  "dorada": "TRADUCCIONES",
+  "bajada": "Las partidas argentinas van apostilladas y traducidas al italiano. Te falta alguno? Lo buscamos por vos.",
+  "cta": true
+ }
+]
