@@ -1,0 +1,52 @@
+[
+ {
+  "tag": "NAVIDAD CON RAÍCES",
+  "lineas": [
+   "TU MESA",
+   "NAVIDEÑA HABLA"
+  ],
+  "dorada": "ITALIANO",
+  "bajada": "Lo que comemos el 24 a la noche vino en barco. Deslizá y fijate cuánto de tu mesa es del nonno.",
+  "cta": false
+ },
+ {
+  "tag": "PAN DULCE",
+  "lineas": [
+   "LO TRAJERON",
+   "DE MILÁN:"
+  ],
+  "dorada": "PANETTONE",
+  "bajada": "Los inmigrantes italianos lo trajeron a la Argentina y acá lo rebautizamos pan dulce. Por eso no falta en ninguna mesa.",
+  "cta": false
+ },
+ {
+  "tag": "VITEL TONÉ",
+  "lineas": [
+   "NO ES FRANCÉS,",
+   "ES DEL"
+  ],
+  "dorada": "PIAMONTE",
+  "bajada": "Es el vitello tonnato: ternera con salsa de atún. En Italia es típico del verano; acá es clásico de Nochebuena.",
+  "cta": false
+ },
+ {
+  "tag": "LA SOBREMESA",
+  "lineas": [
+   "LARGA, RUIDOSA",
+   "Y CON TODOS:"
+  ],
+  "dorada": "MUY TANA",
+  "bajada": "La familia entera, hablando fuerte y sin apuro hasta las 3 de la mañana. Eso también vino en barco.",
+  "cta": false
+ },
+ {
+  "tag": "ZITTANO",
+  "lineas": [
+   "LA RECETA",
+   "VINO DEL NONNO."
+  ],
+  "dorada": "Y LA CIUDADANÍA?",
+  "bajada": "Si tu abuelo o tu papá nació en Italia, capaz también te dejó el pasaporte. Mandáselo a tu primo, el del vitel toné.",
+  "cta": true
+ }
+]

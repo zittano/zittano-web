@@ -21,3 +21,10 @@ Los clips viven en https://d8j0ntlcm91z4.cloudfront.net/user_.../hf_*.mp4 (URL p
 
 ## MUSICA DE LOS REELS CINE (Belu, 17/12/2026)
 Belu rechazó la música de biblioteca (Balada Gitana y O sole mio: "malas"). Para los reels CINE la canción la elige ella del catálogo de Instagram. Metricool NO puede: audioConfiguration devuelve "only supported on Instagram Business accounts connected to a Facebook Page" (restricción de Meta, probado 2 veces). Por eso el reel cine se entrega SIN música (solo ambiente suave, loudnorm I=-20) y Belu lo publica desde la app de IG eligiendo el audio, con "Compartir en Facebook" activado. En Metricool queda cargado como BORRADOR con el caption listo. Las piezas de código (apellido del día, útiles) siguen con la sigla embebida.
+
+## PLACAS Y CARRUSELES DEL GRID: SIEMPRE LÍNEA AZUL (Belu, 18/12/2026 — "que no vuelva a pasar")
+El 18/12 salió "Tu mesa navideña habla italiano" en fondo crema y rompió el grid. Regla fija:
+- Todo carrusel o placa del feed de @zittano sale en la LÍNEA AZUL, igual a "Tu apellido te delata" y "Tu título, válido en España": fondo azul noche #1A1F3A, etiqueta bordó #8B1A1A, título Playfair blanca en mayúsculas, palabra final en Playfair Bold inclinada dorada #C9A84C, bajada Rubik clara, logo blanco, "Deslizá →" dorado; última placa con botón verde WhatsApp #0a8f4a.
+- NUNCA fondo crema ni blanco en el grid. La paleta crema de la web (#fdf8ef) es para la web, Brevo y el brochure, no para el feed.
+- Se arma SOLO con el molde: `python3 fabrica/scripts/placa_azul.py fabrica/carruseles/<nombre>.json placas/` (JSON de ejemplo: carruseles/navidad-azul.json). URL: https://www.zittano.com.ar/placas/<nombre>-N.png
+- Antes de mostrarle nada a Belu, mirar la tira entera al lado de una placa ya publicada: mismo fondo, misma etiqueta, mismo dorado. Sin "¿" (el molde corta si aparece). Textos que no se pisen con el botón ni con el logo.
