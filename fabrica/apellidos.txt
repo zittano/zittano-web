@@ -1,8 +1,8 @@
 # Apellido del día — usados:
 2026-12-17 SCHIRRIPA (Gioiosa Ionica, Locride, Calabria)
 2026-12-18 FERRARO (oficio herrero; Campania, Calabria y Sicilia)
+2026-12-23 GRECO (del latin graecus; pueblos grecanicos del sur, Bova/Calabria y Puglia)
 # Candidatos (origen verificar antes de usar):
-GRECO
 ROMANO
 ESPOSITO
 RUSSO
