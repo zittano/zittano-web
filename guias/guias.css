@@ -65,6 +65,7 @@ article td:first-child{white-space:nowrap;color:var(--ink)}
 @media (max-width:760px){article td:first-child{white-space:normal}article table{font-size:.88rem}}
 
 /* ===== v2: misma línea visual que la home ===== */
+:root{--gold:#f2b134}
 body{line-height:1.65}
 .narrow{max-width:780px}
 .crumbs{text-align:center;padding-top:34px}
