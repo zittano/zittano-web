@@ -28,3 +28,35 @@ El 18/12 salió "Tu mesa navideña habla italiano" en fondo crema y rompió el g
 - NUNCA fondo crema ni blanco en el grid. La paleta crema de la web (#fdf8ef) es para la web, Brevo y el brochure, no para el feed.
 - Se arma SOLO con el molde: `python3 fabrica/scripts/placa_azul.py fabrica/carruseles/<nombre>.json placas/` (JSON de ejemplo: carruseles/navidad-azul.json). URL: https://www.zittano.com.ar/placas/<nombre>-N.png
 - Antes de mostrarle nada a Belu, mirar la tira entera al lado de una placa ya publicada: mismo fondo, misma etiqueta, mismo dorado. Sin "¿" (el molde corta si aparece). Textos que no se pisen con el botón ni con el logo.
+
+## RUTA DE PUBLICACIÓN — CAMBIO DEL 18/12/2026 (leer antes de programar nada)
+Metricool llegó al tope de su plan y rebota las publicaciones con el error exacto "You have reached your Metricool account limit".
+El 18/12 rebotó el carrusel de Navidad (10:00) y la historia de las 9:30. Belu decidió NO pagar otro plan.
+
+**Instagram (reels y carruseles): se programa DESDE INSTAGRAM WEB.** Gratis y sin tope.
+Pasos con Claude in Chrome (Browser 1, deviceId 83afbe05-bf09-4336-916c-ead0be9dbf66):
+1. Pestaña nueva en https://www.instagram.com/ -> barra lateral "Crear" -> "Publicacion".
+   OJO: el item de abajo del menu es "Video en directo". Nunca tocarlo. Si se abre, cerrar con la X.
+2. El input de archivos esta oculto y se crea al abrir el modal: buscarlo con find ("file input") y subir con
+   mcp__claude-in-chrome__file_upload (origin https://www.instagram.com). Los archivos tienen que estar bajo /home/claude.
+3. Icono de recorte (abajo a la izquierda del preview) -> "Original". Si no, Instagram recorta a 1:1 y se come el logo.
+4. "Siguiente" (filtros) -> "Siguiente" (caption).
+5. Clic en el campo de descripcion y escribir con computer type. Es un DIV contenteditable: form_input NO funciona.
+   Despues clic en el nombre de la cuenta para cerrar el desplegable de hashtags.
+6. Scroll hacia abajo en el panel derecho -> activar "Programar contenido" -> elegir la fecha en el calendario.
+7. La hora son dos inputs separados con aria-label "Hours" y "Minutes". Los clics NO los enfocan: enfocarlos con javascript
+   (g=l=>[...document.querySelectorAll('input')].find(i=>i.getAttribute('aria-label')===l); g('Hours').focus())
+   y escribir con computer type. Verificar en pantalla que quedo la hora correcta antes de confirmar.
+8. Boton "Programar" arriba a la derecha. Esperar hasta "Se ha programado tu publicacion" (tarda 15-25 s).
+Limites de esta via: no hay primer comentario programado y no publica en Facebook. Avisarle a Belu cuando aplique.
+
+**TikTok, YouTube y Pinterest:** siguen por Metricool (blogId 7429217). Si devuelve el error del tope, subirlos a mano y avisar.
+
+**Nunca duplicar:** si una pieza se programa desde Instagram web, poner la copia de Metricool en draft:true con
+updateScheduledPost (mantener todo el contenido original y solo cambiar draft/autoPublish), para que no salga dos veces.
+
+## UN SOLO TABLERO (Belu, 18/12/2026)
+Belu trabaja en dos chats: esta fabrica diaria y "Resumen de contenido de Motherhood". Pidio que no se pisen.
+El unico lugar donde se juntan es el Motherboard: Supabase gcbmsbkkzodmszrqtdfb, tabla public.motherboard, fila id='actual'
+(lo lee el artifact del tablero y el boton "Mother" del Sistema Zittano). Todo lo que se decida en cualquiera de los dos chats
+se escribe ahi antes de cerrar. Antes de programar algo, leer esa fila para no chocar con lo que hizo el otro chat.
