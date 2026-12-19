@@ -2,8 +2,8 @@
 2026-12-17 SCHIRRIPA (Gioiosa Ionica, Locride, Calabria)
 2026-12-18 FERRARO (oficio herrero; Campania, Calabria y Sicilia)
 2026-12-23 GRECO (del latin graecus; pueblos grecanicos del sur, Bova/Calabria y Puglia)
+2026-12-19 ROMANO (del latin Romanus; mas frecuente en el sur: Campania y Sicilia)
 # Candidatos (origen verificar antes de usar):
-ROMANO
 ESPOSITO
 RUSSO
 COLOMBO
