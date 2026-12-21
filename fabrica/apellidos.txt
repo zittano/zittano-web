@@ -4,8 +4,8 @@
 2026-12-23 GRECO (del latin graecus; pueblos grecanicos del sur, Bova/Calabria y Puglia)
 2026-12-19 ROMANO (del latin Romanus; mas frecuente en el sur: Campania y Sicilia)
 2026-12-20 ESPOSITO (del latin expositus, hijos de la Annunziata de Napoles; Campania)
+2026-12-21 RUSSO (del latin russus/rubeus, rojo; sobrenombre por pelo rojo; Campania y Sicilia, 2do mas comun de Italia)
 # Candidatos (origen verificar antes de usar):
-RUSSO
 COLOMBO
 MANCINI
 GALLO
