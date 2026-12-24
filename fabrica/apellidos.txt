@@ -7,8 +7,8 @@
 2026-12-21 RUSSO (del latin russus/rubeus, rojo; sobrenombre por pelo rojo; Campania y Sicilia, 2do mas comun de Italia)
 2026-12-22 COLOMBO (del latin columba, paloma; norte de Italia, Lombardia/Milan; Argentina concentra ~7% de los Colombo del mundo)
 2026-12-23 MANCINI (de mancino, zurdo; centro de Italia, sobre todo Lazio; tambien Campania, Abruzzo, Molise)
+2026-12-24 GALLO (del latin gallus, apodo; sur de Italia: Campania/Avellino, Calabria, Sicilia)
 # Candidatos (origen verificar antes de usar):
-GALLO
 LOMBARDI
 MARINO
 BRUNO
