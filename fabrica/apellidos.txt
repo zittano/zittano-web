@@ -8,8 +8,8 @@
 2026-12-22 COLOMBO (del latin columba, paloma; norte de Italia, Lombardia/Milan; Argentina concentra ~7% de los Colombo del mundo)
 2026-12-23 MANCINI (de mancino, zurdo; centro de Italia, sobre todo Lazio; tambien Campania, Abruzzo, Molise)
 2026-12-24 GALLO (del latin gallus, apodo; sur de Italia: Campania/Avellino, Calabria, Sicilia)
+2026-12-25 LOMBARDI (plural de Lombardo, 'de Lombardia'; muy presente en Campania y Molise, Tocco Caudio/Benevento; fuentes Geneanet, Italianismo/Cognomix, paese.app)
 # Candidatos (origen verificar antes de usar):
-LOMBARDI
 MARINO
 BRUNO
 RIZZO
