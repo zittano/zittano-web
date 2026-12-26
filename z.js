@@ -37,7 +37,7 @@
   +'<div><label for="zq-q">Qué necesitás</label><select id="zq-q"><option value="">Elegí una opción</option><option value="ciudadania">Hacer mi ciudadanía italiana</option><option value="ciudadano">Ya soy italiano: pasaporte, AIRE o CIE</option><option value="actas">Buscar un acta en Italia</option><option value="espana">Homologar mi título en España</option><option value="otro">Otro trámite</option></select></div>'
   +'<div id="zq-fb" hidden><label for="zq-f">Quién es el italiano de tu familia</label><select id="zq-f"><option value="">Elegí una opción</option><option value="padres">Mi papá o mi mamá</option><option value="abuelos">Mi abuelo o mi abuela</option><option value="otro">Otro familiar</option><option value="ns">No estoy seguro</option></select></div></div>'
   +'<div class="hp" aria-hidden="true"><label for="zq-w">No completar</label><input id="zq-w" tabindex="-1" autocomplete="off"></div>'
-  +'<div class="er" role="alert" hidden></div><button type="submit">Quiero que me escriban</button><small>Respondemos de lunes a viernes. Usamos tus datos solo para responder tu consulta. Esta web mide sus visitas con Meta.</small></form>'
+  +'<div class="er" role="alert" hidden></div><button type="submit">Quiero que me escriban</button><small>Respondemos de lunes a viernes. Usamos tus datos solo para responder tu consulta. Esta web mide sus visitas con Meta y Google.</small></form>'
   +'<div class="ok" hidden tabindex="-1"><h2>Listo, <em class="nm"></em></h2><p>Ya tenemos tus datos. Te escribimos por WhatsApp, de lunes a viernes.</p><a class="w" target="_blank" rel="noopener">Prefiero escribir ahora</a></div></div>';
   var $=function(s){return box.querySelector(s)}, f=$('form'), er=$('.er'), b=$('button');
   $('#zq-q').onchange=function(){ $('#zq-fb').hidden=this.value!=='ciudadania'; };
@@ -56,7 +56,7 @@
     if(q==='ciudadania'&&!i) return mal('Elegí quién es el italiano de tu familia.','#zq-f');
     b.disabled=true; b.textContent='Enviando…';
     fetch(SUPA,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_nombre:n,p_telefono:t,p_necesita:q,p_italiano:q==='ciudadania'?i:null,p_origen:ORI.t,p_pagina:location.pathname,p_pago:ORI.p,p_hp:$('#zq-w').value})})
-    .then(function(r){ if(!r.ok) throw 0; px('Lead'); f.hidden=true; $('.nm').textContent=n.split(/\s+/)[0]+'.'; $('.ok .w').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Zittano! Soy '+n+', acabo de dejar mis datos en la página'); $('.ok').hidden=false; $('.ok').focus(); })
+    .then(function(r){ if(!r.ok) throw 0; px('Lead'); if(window.gtag) gtag('event','formulario_enviado',{pagina:location.pathname}); f.hidden=true; $('.nm').textContent=n.split(/\s+/)[0]+'.'; $('.ok .w').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Zittano! Soy '+n+', acabo de dejar mis datos en la página'); $('.ok').hidden=false; $('.ok').focus(); })
     .catch(function(){ b.disabled=false; b.textContent='Quiero que me escriban'; mal('No se pudo enviar. Probá de nuevo o escribinos por WhatsApp al 11 7367-4060.'); });
   };
 })();
