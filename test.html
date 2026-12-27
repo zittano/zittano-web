@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141831">
-<title>El Tanómetro · ¿Qué tan tano sos? · Zittano</title>
+<title>El Tanómetro · Qué tan tano sos? · Zittano</title>
 <meta name="description" content="Descubrí qué tan tano sos, si te corresponde la ciudadanía italiana, y llevate un regalo de Zittano.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zittano">
-<meta property="og:title" content="El Tanómetro 🇮🇹 ¿Qué tan tano sos?">
+<meta property="og:title" content="El Tanómetro 🇮🇹 Qué tan tano sos?">
 <meta property="og:description" content="Descubrí qué tan tano sos, de dónde vienen tus raíces y si te corresponde la ciudadanía italiana. Y llevate un regalo.">
 <meta property="og:image" content="https://www.zittano.com.ar/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -393,7 +393,7 @@ const Q = {
     {v:1, e:'🥩', t:'Asado, somos argentinos'},
     {v:2, e:'🙌', t:'Las dos cosas, obvio'},
     {v:0, e:'🛵', t:'Lo que traiga el delivery'} ]},
-  hablar:{ fun:true, title:'¿Cómo se habla en tu familia?', opts:[
+  hablar:{ fun:true, title:'Cómo se habla en tu familia?', opts:[
     {v:3, e:'🤌', t:'A los gritos y con las manos'},
     {v:3, e:'👵', t:'La nonna mete palabras en italiano'},
     {v:1, e:'🙂', t:'Tranqui, todo normal'},
@@ -403,19 +403,19 @@ const Q = {
     {v:2, e:'✅', t:'Es italiano, sin drama'},
     {v:2, e:'🌳', t:'No, pero el de algún abuelo sí'},
     {v:0, e:'🤷', t:'Nada italiano a la vista'} ]},
-  palabras:{ fun:true, multi:true, allowEmpty:true, title:'¿Cuáles de estas palabras usás?', help:'Marcá todas las que se te escapan en el día a día.', opts:[
+  palabras:{ fun:true, multi:true, allowEmpty:true, title:'Cuáles de estas palabras usás?', help:'Marcá todas las que se te escapan en el día a día.', opts:[
     {v:'laburo', e:'💼', t:'Laburo'}, {v:'chau', e:'👋', t:'Chau'}, {v:'fiaca', e:'😴', t:'Fiaca'}, {v:'facha', e:'😎', t:'Facha'},
     {v:'manyar', e:'🍽️', t:'Manyar'}, {v:'birra', e:'🍺', t:'Birra'}, {v:'yeta', e:'🐈‍⬛', t:'Yeta'}, {v:'capo', e:'👑', t:'Capo'} ]},
-  region:{ grid:true, tag:'Tus raíces', title:'¿De qué región de Italia vino tu familia?', help:'Si no sabés, no pasa nada: muchas veces lo descubrimos buscando las actas.', opts:[
+  region:{ grid:true, tag:'Tus raíces', title:'De qué región de Italia vino tu familia?', help:'Si no sabés, no pasa nada: muchas veces lo descubrimos buscando las actas.', opts:[
     {v:'Calabria', e:'🌶️', t:'Calabria'}, {v:'Sicilia', e:'🍋', t:'Sicilia'}, {v:'Campania', e:'🍕', t:'Campania'}, {v:'Liguria', e:'⚓', t:'Liguria'},
     {v:'Piamonte', e:'⛰️', t:'Piamonte'}, {v:'Véneto', e:'🚣', t:'Véneto'}, {v:'Lombardía', e:'🏙️', t:'Lombardía'}, {v:'Abruzzo', e:'🐑', t:'Abruzzo'},
     {v:'Las Marcas', e:'🌻', t:'Las Marcas'}, {v:'Puglia', e:'🫒', t:'Puglia'}, {v:'Basilicata', e:'🏔️', t:'Basilicata'}, {v:'Friuli', e:'🍇', t:'Friuli'},
     {v:'otra', e:'🗺️', t:'Otra región'}, {v:'nose', e:'🤔', t:'No sé todavía'} ]},
-  estado:{ title:'¿Ya tenés la ciudadanía italiana reconocida?', opts:[
+  estado:{ title:'Ya tenés la ciudadanía italiana reconocida?', opts:[
     {v:'si', e:'🛂', t:'Sí, ya soy ciudadano/a'},
     {v:'tramite', e:'⏳', t:'La estoy tramitando', s:'Ya presenté o tengo turno'},
     {v:'no', e:'🙋', t:'No, todavía no'} ]},
-  servicios:{ title:'¿Qué necesitás hacer?', help:'Podés elegir más de una.', multi:true, opts:[
+  servicios:{ title:'Qué necesitás hacer?', help:'Podés elegir más de una.', multi:true, opts:[
     {v:'Pasaporte', e:'📘', t:'Sacar o renovar el pasaporte'},
     {v:'AIRE', e:'🏠', t:'Inscribirme en el AIRE'},
     {v:'CIE', e:'🪪', t:'Tramitar la CIE', s:'Documento de identidad italiano'},
@@ -423,20 +423,20 @@ const Q = {
     {v:'Codice Fiscale', e:'🧾', t:'Codice Fiscale'},
     {v:'Inscribir hijos', e:'👶', t:'Inscribir a mis hijos'},
     {v:'Inscribir matrimonio', e:'💍', t:'Inscribir mi matrimonio'} ]},
-  familiar:{ title:'¿Quién es tu familiar italiano más cercano?', help:'El que nació en Italia o tuvo la ciudadanía.', opts:[
+  familiar:{ title:'Quién es tu familiar italiano más cercano?', help:'El que nació en Italia o tuvo la ciudadanía.', opts:[
     {v:'padre', e:'👨‍👩‍👧', t:'Mi mamá o mi papá'},
     {v:'abuelo', e:'👴', t:'Mi abuela o mi abuelo'},
     {v:'bisabuelo', e:'🌳', t:'Bisabuela/o o más lejano'},
     {v:'nose', e:'🤔', t:'No estoy seguro/a'} ]},
-  solo:{ title:'Ese familiar, ¿se hizo ciudadano de otro país?', help:'Por ejemplo, si en algún momento se nacionalizó argentino.', opts:[
+  solo:{ title:'Ese familiar, se hizo ciudadano de otro país?', help:'Por ejemplo, si en algún momento se nacionalizó argentino.', opts:[
     {v:'solo', e:'🇮🇹', t:'No, siempre tuvo solo la italiana'},
     {v:'natur', e:'📄', t:'Sí, se nacionalizó'},
     {v:'nose', e:'🤔', t:'No sé'} ]},
-  residencia:{ title:'¿Tu mamá o tu papá vivió en Italia antes de que nacieras?', help:'Al menos 2 años seguidos, siendo ya ciudadano/a italiano/a.', opts:[
+  residencia:{ title:'Tu mamá o tu papá vivió en Italia antes de que nacieras?', help:'Al menos 2 años seguidos, siendo ya ciudadano/a italiano/a.', opts:[
     {v:'si', e:'✅', t:'Sí'},
     {v:'no', e:'✖️', t:'No'},
     {v:'nose', e:'🤔', t:'No sé'} ]},
-  datos:{ title:'¿Qué sabés de tu familiar italiano?', help:'Tranqui si no tenés nada: nosotros buscamos las actas en Italia.', opts:[
+  datos:{ title:'Qué sabés de tu familiar italiano?', help:'Tranqui si no tenés nada: nosotros buscamos las actas en Italia.', opts:[
     {v:'pueblo', e:'📍', t:'Sé de qué pueblo era'},
     {v:'docs', e:'📜', t:'Tengo algún documento suyo', s:'Partida, pasaporte, cédula…'},
     {v:'nada', e:'🫥', t:'Nada todavía'} ]},
@@ -446,7 +446,7 @@ const REACT = {
   3:[['🤌','¡Mamma mia!'],['👵','La nonna está orgullosa'],['🇮🇹','Eso es ser tano']],
   2:[['👌','Bien ahí'],['🍷','Hay sangre tana'],['😏','Se nota, se nota']],
   1:[['🤨','Mmm… sospechoso'],['🍝','Te falta un poco de tuco']],
-  0:[['😅','¿Seguro que sos tano?'],['🛵','Alerta: poco tano']]
+  0:[['😅','Seguro que sos tano?'],['🛵','Alerta: poco tano']]
 };
 
 /* ═══════════════ RAÍCES ═══════════════ */
@@ -518,7 +518,7 @@ const RES = {
       pts:['Analizamos todas tus líneas familiares','Te decimos con honestidad qué opciones tenés'],
       cta:'Quiero que analicen mi caso', msg:'Me dio que mi caso necesita un análisis especial.'},
   lejano:{pill:['info','Lo que dice la ley hoy'], h:'Por bisabuelos, hoy no se puede por consulado',
-      p:'Desde la ley de 2025, por un familiar tan lejano no se tramita por consulado. ¿Tenés una abuela o un abuelo italiano por otra línea? Ahí cambia la historia.',
+      p:'Desde la ley de 2025, por un familiar tan lejano no se tramita por consulado. Tenés una abuela o un abuelo italiano por otra línea? Ahí cambia la historia.',
       pts:['Si la ley cambia, te avisamos'],
       cta:'Quiero que me avisen si cambia', msg:'Mi familiar italiano es lejano y quiero que me avisen si cambia la ley.'},
   tramite:{pill:['ok','Tu trámite sigue en pie'], h:'Si presentaste antes del 27/3/2025, seguís con las reglas de antes',
@@ -572,7 +572,7 @@ function intro(){
           <g class="needle"><path d="M156 160 L160 52 L164 160 Z" fill="#C9A84C"/><circle cx="160" cy="160" r="15" fill="#C9A84C"/><circle cx="160" cy="160" r="6" fill="#1A1F3A"/></g>
         </svg>
       </div>
-      <h1>¿Qué tan<span>tano sos?</span></h1>
+      <h1>Qué tan<span>tano sos?</span></h1>
       ${REF?`<p class="invited">🎟️ Te invitó un amigo: jugá y le sumás una chance en el sorteo. Vos también participás.</p>`:''}
       <p class="sub">Descubrí de dónde vienen tus raíces y si te corresponde el pasaporte europeo.</p>
       <p class="sub total" id="total" hidden></p>
@@ -608,7 +608,7 @@ function pantallaNombre(){
   pantalla(`
     <div class="stack q-head">
       <span class="tag">Tus raíces</span>
-      <h2 class="serif">¿Cómo se llamaba quien cruzó el océano?</h2>
+      <h2 class="serif">Cómo se llamaba quien cruzó el océano?</h2>
       <p class="help">Tu nonno, tu bisnonna… quien haya venido ${reg?esc(deReg(reg)):'de Italia'}. Lo vamos a usar para contar su historia.</p>
     </div>
     <div class="field">
@@ -681,7 +681,7 @@ function pregunta(id){
       const n = sel.size;
       if(n>=4) reaccion('🗣️','¡Hablás tano sin saberlo!','+'+(n*2)+' de tano');
       else if(n>0) reaccion('👀','Algo de tano tenés','+'+(n*2)+' de tano');
-      else reaccion('🤐','Ni una… ¿en serio?','+0');
+      else reaccion('🤐','Ni una… en serio?','+0');
       live(true); setTimeout(ir, 760);
     } else ir();
   };
@@ -699,7 +699,7 @@ function waLink(tipo){
   if(regionTxt()||r.nombre) L.push('Mis raíces: '+(regionTxt()||'Italia')+(r.nombre?' (de '+r.nombre+')':'')+'.');
   L.push('Mi código: '+codigo+' (USD 50 OFF si avanzo con la carpeta consular). ¡Quiero participar del sorteo!');
   if(REF && REF!==codigo) L.push('Me invitó: '+REF);
-  L.push('¿Me cuentan cómo sigo?');
+  L.push('Me cuentan cómo sigo?');
   if(FUENTE) L.push('(Vengo de: '+FUENTE+')');
   return 'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
 }
@@ -745,7 +745,7 @@ function resultado(){
     </section>
     <div class="hand" aria-hidden="true">👆</div>
     </div>
-    <p class="hint" id="tkHint"><button type="button" id="tkOpen">¿No podés raspar? Tocá acá</button></p>
+    <p class="hint" id="tkHint"><button type="button" id="tkOpen">No podés raspar? Tocá acá</button></p>
 
     <div class="sorteoBig">
       <div class="t">🎟️ Y además entrás al sorteo</div>
@@ -779,7 +779,7 @@ function resultado(){
     </section>
 
     <section class="sorteo" style="margin-top:14px">
-      <h3>¿Qué región es la más tana?</h3>
+      <h3>Qué región es la más tana?</h3>
       <p class="cond" style="margin-top:6px">Comentá tu % y tu región en nuestro último Reel. ${regionTxt()?'¡Que gane '+esc(regionTxt())+'! 🔥':'¡A ver quién gana! 🔥'}</p>
       <div class="stack" style="margin-top:14px">
         <a class="btn main" href="${esc(CFG.reelUrl||CFG.instagramUrl)}" target="_blank" rel="noopener">${I.ig} Comentar en Instagram</a>
@@ -798,7 +798,7 @@ function resultado(){
   px('CompleteRegistration', {content_name:'Tanometro', status: tipo});
   const wa = app.querySelector('a.btn.wa'); if(wa) wa.addEventListener('click', ()=>{ track('whatsapp',{tipo}); px('Lead',{content_name:'Tanometro'}); });
   const tel = app.querySelector('a.btn.call'); if(tel) tel.addEventListener('click', ()=>{ track('llamada',{tipo}); px('Contact',{}); });
-  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent('Jugué al Tanómetro 🇮🇹 y me salió '+p+'% tano. ¿A vos cuánto te da? Si jugás con mi link me sumás una chance en el sorteo, y vos también participás 🎟️ '+linkInvitar());
+  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent('Jugué al Tanómetro 🇮🇹 y me salió '+p+'% tano. A vos cuánto te da? Si jugás con mi link me sumás una chance en el sorteo, y vos también participás 🎟️ '+linkInvitar());
   $('inviteWa').addEventListener('click', ()=>track('invitar'));
   $('copyLink').onclick = async () => { try{ await navigator.clipboard.writeText(linkInvitar()); $('copyLink').innerHTML=I.check+' ¡Link copiado!'; }catch(e){ prompt('Copiá tu link:', linkInvitar()); } };
   $('again').onclick = intro;
@@ -827,7 +827,7 @@ function historiaHTML(){
       <div class="vuelta">${vueltaTxt()}</div>
     </section>
     ${pal.length?`<section class="card" style="margin-top:14px">
-      <div class="eyebrow">¿Sabías que…?</div>
+      <div class="eyebrow">Sabías que…?</div>
       <h3>Hablás italiano todos los días</h3>
       <p>Las palabras que marcaste llegaron en esos barcos:</p>
       <div class="words">${pal.map(w=>`<span>${esc(w)} ← <b>${esc(ORIG[w]||w)}</b></span>`).join('')}</div>
@@ -896,7 +896,7 @@ function confetti(){
 
 async function compartir(){
   const url = location.origin + location.pathname + (FUENTE?'?src=amigo':'');
-  const data = {title:'El Tanómetro de Zittano', text:'Jugué al Tanómetro 🇮🇹 ¿A que no te da más que a mí? Fijate también si te corresponde la ciudadanía italiana:', url};
+  const data = {title:'El Tanómetro de Zittano', text:'Jugué al Tanómetro 🇮🇹 A que no te da más que a mí? Fijate también si te corresponde la ciudadanía italiana:', url};
   try{
     if(navigator.share){ await navigator.share(data); return; }
     await navigator.clipboard.writeText(data.text+' '+url);
@@ -953,7 +953,7 @@ async function historia(p, t1, t2){
     x.strokeStyle='rgba(201,168,76,.6)'; x.lineWidth=2; x.beginPath(); x.moveTo(250,sy); x.lineTo(500,sy); x.moveTo(580,sy); x.lineTo(830,sy); x.stroke();
     x.fillStyle='#C9A84C'; x.save(); x.translate(cx,sy); x.rotate(Math.PI/4); x.fillRect(-11,-11,22,22); x.restore();
     // desafío
-    x.fillStyle='#F2EBD9'; x.font='600 54px Inter, sans-serif'; x.fillText('¿Y vos, qué tan tano sos?', cx, sy+100);
+    x.fillStyle='#F2EBD9'; x.font='600 54px Inter, sans-serif'; x.fillText('Y vos, qué tan tano sos?', cx, sy+100);
     x.fillStyle='#BFB9A8'; x.font='500 40px Inter, sans-serif'; x.fillText('Jugá y descubrí tus raíces italianas', cx, sy+160);
     // link
     x.fillStyle='#C9A84C'; redondeado(x, cx-330, 1705, 660, 110, 55); x.fill();
@@ -963,7 +963,7 @@ async function historia(p, t1, t2){
     const blob = await new Promise(res=>cv.toBlob(res,'image/png'));
     const file = new File([blob], 'mi-tanometro.png', {type:'image/png'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:'Mi Tanómetro', text:'¿Y vos, qué tan tano sos? '+CFG.instagram}); return; }catch(e){ if(e && e.name==='AbortError') return; }
+      try{ await navigator.share({files:[file], title:'Mi Tanómetro', text:'Y vos, qué tan tano sos? '+CFG.instagram}); return; }catch(e){ if(e && e.name==='AbortError') return; }
     }
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mi-tanometro.png'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
