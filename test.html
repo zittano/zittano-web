@@ -331,9 +331,6 @@ const CFG = {
   premioCond: 'Se aplica si avanzás con tu carpeta consular con Zittano dentro de los 7 días.',   // regalo que gana TODO el que termina
   premioCorto: 'USD 50 OFF en la carpeta consular',
   validezDias: 7,
-  sorteo: 'la búsqueda del acta de tu familiar en Italia, gratis',
-  sorteoFecha: 'el 2 de noviembre, en vivo en Instagram',
-  basesUrl: '/sorteo',                           // bases y condiciones del sorteo
   instagramUrl: 'https://www.instagram.com/zittano/',
   reelUrl: '',              // link del Reel donde comentan su % (si queda vacío, abre el perfil)
   pixelId: '3195810617279448',            // ID del Píxel de Meta (solo números). Vacío = apagado
@@ -573,7 +570,7 @@ function intro(){
         </svg>
       </div>
       <h1>Qué tan<span>tano sos?</span></h1>
-      ${REF?`<p class="invited">🎟️ Te invitó un amigo: jugá y le sumás una chance en el sorteo. Vos también participás.</p>`:''}
+      ${REF?`<p class="invited">🇮🇹 Te invitó un amigo: a ver quién de los dos es más tano.</p>`:''}
       <p class="sub">Descubrí de dónde vienen tus raíces y si te corresponde el pasaporte europeo.</p>
       <p class="sub total" id="total" hidden></p>
       <div class="gold" style="margin-top:20px">
@@ -585,10 +582,9 @@ function intro(){
           <p class="fine2">Válido si avanzás con Zittano</p>
         </div>
       </div>
-      <p class="extra">Y entrás al sorteo: <b>buscamos gratis el acta de tu familiar en Italia.</b></p>
       <button class="btn jugar" type="button" id="start">Jugar</button>
       <p class="dare">Retá a tu familia: el que saca menos paga la pizza 🍕</p>
-      <p class="made">Pioneros en ciudadanía italiana desde 2014. Sorteo sin obligación de compra.</p>
+      <p class="made">Pioneros en ciudadanía italiana desde 2014.</p>
     </section>`, true);
   totalJugadores().then(n=>{ const el=$('total'); if(el && n>=CFG.minTotal){ el.textContent='🇮🇹 Ya jugaron '+n.toLocaleString('es-AR')+' personas'; el.hidden=false; } });
   $('start').onclick = () => { document.body.classList.remove('inicio'); hist.push('intro'); track('inicio'); px('TanometroInicio',{},true); ir(); };
@@ -697,7 +693,7 @@ function waLink(tipo){
     if(r.datos) L.push('Datos: '+LBL.datos[r.datos]+'.');
   }
   if(regionTxt()||r.nombre) L.push('Mis raíces: '+(regionTxt()||'Italia')+(r.nombre?' (de '+r.nombre+')':'')+'.');
-  L.push('Mi código: '+codigo+' (USD 50 OFF si avanzo con la carpeta consular). ¡Quiero participar del sorteo!');
+  L.push('Mi código: '+codigo+' (USD 50 OFF si avanzo con la carpeta consular).');
   if(REF && REF!==codigo) L.push('Me invitó: '+REF);
   L.push('Me cuentan cómo sigo?');
   if(FUENTE) L.push('(Vengo de: '+FUENTE+')');
@@ -717,7 +713,6 @@ function resultado(){
   const tipo = tipoResultado(), R = RES[tipo], p = porcentaje(), [t1,t2,frase] = titulo(p);
   live(false);
   setProgress(11);
-  const bases = CFG.basesUrl ? `Sorteo sin obligación de compra. <a href="${esc(CFG.basesUrl)}" target="_blank" rel="noopener">Ver bases y condiciones</a>` : 'Bases y condiciones en nuestro Instagram';
   pantalla(`
     <section class="meter" aria-label="Resultado del Tanómetro">
       <div class="eyebrow">Tu Tanómetro</div>
@@ -747,15 +742,10 @@ function resultado(){
     </div>
     <p class="hint" id="tkHint"><button type="button" id="tkOpen">No podés raspar? Tocá acá</button></p>
 
-    <div class="sorteoBig">
-      <div class="t">🎟️ Y además entrás al sorteo</div>
-      <div class="g">Buscamos <em>GRATIS</em> el acta de tu familiar en Italia</div>
-      <div class="d">Sorteo en vivo el 2 de noviembre</div>
-    </div>
-    <div class="how"><span><b>1</b> Raspá</span><span><b>2</b> Mandá tu ticket</span><span><b>3</b> ¡Ya participás!</span></div>
+    <div class="how"><span><b>1</b> Raspá</span><span><b>2</b> Mandá tu ticket</span><span><b>3</b> Te decimos cómo seguir</span></div>
 
     <div class="ctaBox" id="ctaBox" style="margin-top:14px">
-      <a class="btn wa big" href="${waLink(tipo)}" target="_blank" rel="noopener">🎟️ Enviar mi ticket y entrar al sorteo</a>
+      <a class="btn wa big" href="${waLink(tipo)}" target="_blank" rel="noopener">🎟️ Enviar mi ticket por WhatsApp</a>
       <p>Te respondemos por WhatsApp con cómo seguir tu trámite. <b>Tu código vence en ${CFG.validezDias} días.</b></p>
       <a class="btn call" href="tel:+${CFG.whatsapp}">${I.phone} Llamanos al 11 7367-4060</a>
     </div>
@@ -770,10 +760,10 @@ function resultado(){
     ${historiaHTML()}
 
     <section class="sorteo" style="margin-top:14px">
-      <h3>Invitá amigos y sumá chances</h3>
-      <p class="cond" style="margin-top:6px">Por cada amigo que juegue con tu link y nos mande su ticket, sumás una chance más en el sorteo de ${esc(CFG.sorteo)}.</p>
+      <h3>Quién es más tano en tu familia?</h3>
+      <p class="cond" style="margin-top:6px">Mandalo al grupo de la familia: el que saca menos paga la pizza 🍕</p>
       <div class="stack" style="margin-top:14px">
-        <a class="btn wa" id="inviteWa" href="#" target="_blank" rel="noopener">${I.wa} Invitar por WhatsApp</a>
+        <a class="btn wa" id="inviteWa" href="#" target="_blank" rel="noopener">${I.wa} Desafiar por WhatsApp</a>
         <button class="btn ghost" type="button" id="copyLink">${I.link} Copiar mi link</button>
       </div>
     </section>
@@ -785,11 +775,11 @@ function resultado(){
         <a class="btn main" href="${esc(CFG.reelUrl||CFG.instagramUrl)}" target="_blank" rel="noopener">${I.ig} Comentar en Instagram</a>
         <button class="btn ghost" type="button" id="story">${I.story} Subir mi resultado a historias</button>
       </div>
-      <p class="cond" style="margin-top:12px;text-align:center">Seguinos en <a href="${esc(CFG.instagramUrl)}" target="_blank" rel="noopener" style="color:var(--bronce);font-weight:700">${esc(CFG.instagram)}</a>: sorteamos ${esc(CFG.sorteoFecha)}.</p>
+      <p class="cond" style="margin-top:12px;text-align:center">Seguinos en <a href="${esc(CFG.instagramUrl)}" target="_blank" rel="noopener" style="color:var(--bronce);font-weight:700">${esc(CFG.instagram)}</a>.</p>
     </section>
 
     <button class="btn link" type="button" id="again" style="margin-top:6px">Jugar de nuevo</button>
-    <p class="fine">El resultado de ciudadanía es orientativo según la Ley 74/2025, confirmada por la Corte Constitucional italiana en 2026, y no reemplaza el análisis de tu caso. ${bases}. Este sorteo no está patrocinado ni administrado por Instagram.</p>`);
+    <p class="fine">El resultado de ciudadanía es orientativo según la Ley 74/2025, confirmada por la Corte Constitucional italiana en 2026, y no reemplaza el análisis de tu caso.</p>`);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=$('arc'); if(a) a.style.strokeDashoffset = String(100-p); }));
   contar($('num'), p);
   raspadita($('tkRes'));
@@ -798,7 +788,7 @@ function resultado(){
   px('CompleteRegistration', {content_name:'Tanometro', status: tipo});
   const wa = app.querySelector('a.btn.wa'); if(wa) wa.addEventListener('click', ()=>{ track('whatsapp',{tipo}); px('Lead',{content_name:'Tanometro'}); });
   const tel = app.querySelector('a.btn.call'); if(tel) tel.addEventListener('click', ()=>{ track('llamada',{tipo}); px('Contact',{}); });
-  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent('Jugué al Tanómetro 🇮🇹 y me salió '+p+'% tano. A vos cuánto te da? Si jugás con mi link me sumás una chance en el sorteo, y vos también participás 🎟️ '+linkInvitar());
+  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent('Jugué al Tanómetro 🇮🇹 y me salió '+p+'% tano. A vos cuánto te da? El que saca menos paga la pizza 🍕 '+linkInvitar());
   $('inviteWa').addEventListener('click', ()=>track('invitar'));
   $('copyLink').onclick = async () => { try{ await navigator.clipboard.writeText(linkInvitar()); $('copyLink').innerHTML=I.check+' ¡Link copiado!'; }catch(e){ prompt('Copiá tu link:', linkInvitar()); } };
   $('again').onclick = intro;
