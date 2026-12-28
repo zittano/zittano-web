@@ -9,8 +9,8 @@
 2026-12-23 MANCINI (de mancino, zurdo; centro de Italia, sobre todo Lazio; tambien Campania, Abruzzo, Molise)
 2026-12-24 GALLO (del latin gallus, apodo; sur de Italia: Campania/Avellino, Calabria, Sicilia)
 2026-12-25 LOMBARDI (plural de Lombardo, 'de Lombardia'; muy presente en Campania y Molise, Tocco Caudio/Benevento; fuentes Geneanet, Italianismo/Cognomix, paese.app)
+2026-12-28 MARINO (del latin marinus/Marius, 'del mar'; Calabria, Sicilia y Campania; fuentes Wikipedia y paese.app)
 # Candidatos (origen verificar antes de usar):
-MARINO
 BRUNO
 RIZZO
 CARUSO
