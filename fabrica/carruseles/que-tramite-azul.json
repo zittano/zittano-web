@@ -1,0 +1,10 @@
+[
+{"tag":"GUARDALO","lineas":["QUÉ TE PASA","Y QUÉ TRÁMITE"],"dorada":"NECESITÁS","bajada":"Seis situaciones de todos los días y el trámite que va con cada una. Deslizá y buscá la tuya."},
+{"tag":"HIJOS Y NIETOS","lineas":["TU PAPÁ O TU","ABUELO ERA","ITALIANO?"],"dorada":"RECONSTRUCCIÓN","bajada":"Buscar las actas y armar la carpeta para pedir tu ciudadanía. Lo primero es ver si alguna vez se hizo argentino."},
+{"tag":"YA SOS CIUDADANO","lineas":["TE MUDASTE O","TE CASASTE?"],"dorada":"AIRE","bajada":"Es el registro de los italianos que viven afuera. Cada cambio de domicilio o de estado civil se avisa al consulado."},
+{"tag":"YA SOS CIUDADANO","lineas":["TUVISTE","UN HIJO?"],"dorada":"DECLARARLO","bajada":"Italia no se entera sola. Según el caso, se inscribe o se declara en el consulado, y puede haber una fecha límite."},
+{"tag":"YA SOS CIUDADANO","lineas":["TE VAS A","EUROPA?"],"dorada":"PASAPORTE","bajada":"Primero va el AIRE al día: sin estar inscripto, el consulado no te lo puede hacer."},
+{"tag":"COSAS EN ITALIA","lineas":["ALQUILAR, COMPRAR","O ABRIR UNA CUENTA?"],"dorada":"CODICE FISCALE","bajada":"Es como el CUIL, pero italiano. Te lo piden para casi todo lo que quieras hacer allá."},
+{"tag":"TU PROFESIÓN","lineas":["TE RECIBISTE Y","TE VAS A ESPAÑA?"],"dorada":"HOMOLOGACIÓN","bajada":"Es el trámite para que España reconozca tu título universitario argentino, si tu profesión lo pide para ejercer."},
+{"tag":"ZITTANO","lineas":["Y EL TUYO,"],"dorada":"CUÁL ES?","bajada":"Mandáselo a ese familiar que siempre pregunta por dónde se empieza.","cta":true}
+]
