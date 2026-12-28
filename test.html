@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141831">
-<title>El Tanómetro · Qué tan tano sos? · Zittano</title>
-<meta name="description" content="Descubrí qué tan tano sos, si te corresponde la ciudadanía italiana, y llevate un regalo de Zittano.">
+<title>El Tanómetro · Cuál es la provincia más tana de Argentina? · Zittano</title>
+<meta name="description" content="Jugá por tu provincia, descubrí qué tan tano sos y si te corresponde la ciudadanía italiana. El duelo de provincias de Zittano.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zittano">
-<meta property="og:title" content="El Tanómetro 🇮🇹 Qué tan tano sos?">
-<meta property="og:description" content="Descubrí qué tan tano sos, de dónde vienen tus raíces y si te corresponde la ciudadanía italiana. Y llevate un regalo.">
+<meta property="og:title" content="Cuál es la provincia más tana de Argentina? 🇮🇹">
+<meta property="og:description" content="Jugá al Tanómetro y sumá para la tuya. De paso, descubrí si te corresponde la ciudadanía italiana.">
 <meta property="og:image" content="https://www.zittano.com.ar/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -305,6 +305,24 @@ h2{color:var(--perg)}
 .ctaBox p b{color:var(--bronce)}
 .btn.call{background:transparent;border:1.5px solid var(--bronce);color:var(--bronce);min-height:50px;font-size:16px}
 
+.duelin{margin:12px auto 0;max-width:320px;font-size:17px;line-height:1.35;color:var(--perg);font-weight:600}
+.duelin em{font-style:normal;color:var(--bronce)}
+#duelo{margin-top:12px;min-height:44px}
+.tabla{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tabla li{display:grid;grid-template-columns:24px minmax(0,1fr) 72px 40px;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.045);color:var(--perg);font-size:15px;text-align:left}
+.tabla li.mia{background:rgba(201,168,76,.18);box-shadow:inset 0 0 0 1.5px var(--bronce)}
+.tabla b{color:var(--bronce);font-size:16px}
+.tabla .np{font-weight:600;line-height:1.2}
+.tabla .ba{height:8px;border-radius:4px;background:rgba(242,235,217,.12);overflow:hidden}
+.tabla .ba i{display:block;height:100%;border-radius:4px;background:var(--bronce)}
+.tabla .pt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.frase{margin:12px 0 0;color:var(--perg);font-size:16px;line-height:1.4}
+.nota{margin-top:6px}
+.falta{height:12px;border-radius:6px;background:rgba(242,235,217,.12);overflow:hidden;margin-bottom:10px}
+.falta i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#1F7A4A,#F2EBD9,#B0302F)}
+#topIntro{margin:18px auto 0;max-width:340px}
+#topIntro .tt{margin:0 0 8px;color:var(--bronce);font-weight:700;font-size:15px}
+.q-head{padding-top:14px}
 </style>
 <script src="/medicion.js" defer></script>
 </head>
@@ -335,7 +353,9 @@ const CFG = {
   reelUrl: '',              // link del Reel donde comentan su % (si queda vacío, abre el perfil)
   pixelId: '3195810617279448',            // ID del Píxel de Meta (solo números). Vacío = apagado
   minTotal: 100,            // recién muestra "Ya jugaron X" cuando haya al menos esta cantidad
-  maxRefChances: 20,
+  minRanking: 300,          // el ranking de provincias se destapa con esta cantidad de jugadas
+  minProvincia: 10,         // jugadas mínimas para que una provincia entre a la tabla
+  demo: false,              // true = versión de prueba: no guarda nada y usa números de ejemplo
   supaUrl: 'https://gcbmsbkkzodmszrqtdfb.supabase.co',
   supaKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjYm1zYmtrem9kbXN6cnF0ZGZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMDEzMzgsImV4cCI6MjA4OTU3NzMzOH0.D_FE2RLpc6kLgSyw2Ai_pw_efJpdfUHwMuk31MAI75o',
 };
@@ -345,24 +365,71 @@ const REF = /^TANO-[A-Z0-9]{4}$/.test((QS.get('ref')||'').toUpperCase()) ? QS.ge
 
 /* ═══════════════ MEDICIÓN ═══════════════ */
 function track(evento, extra){
+  if(CFG.demo) return Promise.resolve();
   try{
     const body = Object.assign({evento, codigo: codigo||null, ref: REF||null, src: FUENTE||(REF?'amigo':null)}, extra||{});
-    fetch(CFG.supaUrl+'/rest/v1/tanometro_jugadas', {method:'POST', keepalive:true,
+    return fetch(CFG.supaUrl+'/rest/v1/tanometro_jugadas', {method:'POST', keepalive:true,
       headers:{'apikey':CFG.supaKey,'Authorization':'Bearer '+CFG.supaKey,'Content-Type':'application/json','Prefer':'return=minimal'},
       body: JSON.stringify(body)}).catch(()=>{});
   }catch(e){}
+  return Promise.resolve();
 }
 function px(ev, params, custom){ try{ if(window.fbq) custom ? fbq('trackCustom', ev, params||{}) : fbq('track', ev, params||{}); }catch(e){} }
 (function pixel(){
-  if(!/^\d{6,20}$/.test(CFG.pixelId)) return;
+  if(CFG.demo || !/^\d{6,20}$/.test(CFG.pixelId)) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CFG.pixelId); fbq('track','PageView');
 })();
 async function totalJugadores(){
+  if(CFG.demo) return 0;
   try{
     const r = await fetch(CFG.supaUrl+'/rest/v1/rpc/tanometro_total', {method:'POST', headers:{'apikey':CFG.supaKey,'Authorization':'Bearer '+CFG.supaKey,'Content-Type':'application/json'}, body:'{}'});
     if(!r.ok) return 0; return +(await r.json())||0;
   }catch(e){ return 0; }
+}
+
+/* ═══════════════ DUELO DE PROVINCIAS ═══════════════
+   Puntos = jugadas por cada millón de habitantes (Censo 2022, INDEC), para que compitan parejo.
+   Cada teléfono suma una sola vez.                                                            */
+const POB = {'Buenos Aires':17569053, 'CABA':3120612, 'Catamarca':429556, 'Chaco':1142963, 'Chubut':603120, 'Córdoba':3978984, 'Corrientes':1197553, 'Entre Ríos':1426426, 'Formosa':606041, 'Jujuy':797955, 'La Pampa':366022, 'La Rioja':384607, 'Mendoza':2014533, 'Misiones':1280960, 'Neuquén':726590, 'Río Negro':762067, 'Salta':1440672, 'San Juan':818234, 'San Luis':540905, 'Santa Cruz':333473, 'Santa Fe':3556522, 'Santiago del Estero':1054028, 'Tierra del Fuego':190641, 'Tucumán':1703186};
+const EJEMPLO = {'Santa Fe':61,'Córdoba':63,'Mendoza':28,'Buenos Aires':92,'CABA':34,'Entre Ríos':17,'Tucumán':12,'La Pampa':3,'Chubut':4};
+const provTxt = () => POB[r.provincia] ? r.provincia : '';
+function votoPrevio(){ try{ return localStorage.getItem('tano_voto')||''; }catch(e){ return ''; } }
+function guardarVoto(p){ try{ localStorage.setItem('tano_voto', p); }catch(e){} }
+async function ranking(){
+  let filas = [];
+  if(CFG.demo) filas = Object.entries(EJEMPLO).map(([provincia,jugadas])=>({provincia, jugadas}));
+  else{
+    const q = await fetch(CFG.supaUrl+'/rest/v1/rpc/tanometro_provincias', {method:'POST', headers:{'apikey':CFG.supaKey,'Authorization':'Bearer '+CFG.supaKey,'Content-Type':'application/json'}, body:'{}'});
+    if(!q.ok) throw 0; filas = await q.json();
+  }
+  filas = filas.filter(f=>POB[f.provincia]).map(f=>({p:f.provincia, n:+f.jugadas||0}));
+  const total = filas.reduce((a,f)=>a+f.n,0);
+  const tabla = filas.filter(f=>f.n>=CFG.minProvincia).map(f=>({...f, pts:f.n*1e6/POB[f.p]})).sort((a,b)=>b.pts-a.pts);
+  return {total, tabla, cuenta: Object.fromEntries(filas.map(f=>[f.p,f.n]))};
+}
+function tablaHTML(R, mia, max){
+  const top = R.tabla.slice(0,max), pos = R.tabla.findIndex(f=>f.p===mia);
+  if(pos>=max) top.push(R.tabla[pos]);
+  const tope = R.tabla[0].pts;
+  return `<ol class="tabla">${top.map(f=>`<li${f.p===mia?' class="mia"':''}><b>${R.tabla.indexOf(f)+1}</b><span class="np">${esc(f.p)}</span><span class="ba"><i style="width:${Math.max(4,Math.round(f.pts/tope*100))}%"></i></span><span class="pt">${f.pts<10?f.pts.toFixed(1).replace('.',','):Math.round(f.pts)}</span></li>`).join('')}</ol>`;
+}
+async function pintarDuelo(){
+  const c = $('duelo'); if(!c) return;
+  const mia = provTxt();
+  let R; try{ R = await ranking(); }catch(e){ return; }
+  if($('duelo')!==c) return;
+  if(R.total < CFG.minRanking || R.tabla.length<3){
+    const faltan = Math.max(1, CFG.minRanking-R.total);
+    c.innerHTML = `<div class="falta"><i style="width:${Math.min(100,Math.max(3,Math.round(R.total/CFG.minRanking*100)))}%"></i></div><p class="cond">El ranking se destapa con ${CFG.minRanking} jugadas. <b>Faltan ${faltan}.</b></p>`;
+    return;
+  }
+  const pos = R.tabla.findIndex(f=>f.p===mia);
+  let frase = '';
+  if(mia && pos===0) frase = `<b>${esc(mia)} va primera.</b> Que no la bajen.`;
+  else if(mia && pos>0) frase = `<b>${esc(mia)} va ${pos+1}ª.</b> Adelante tiene a ${esc(R.tabla[pos-1].p)}.`;
+  else if(mia){ const f = Math.max(1, CFG.minProvincia-(R.cuenta[mia]||0)); frase = `A ${esc(mia)} le ${f===1?'falta 1 jugada':'faltan '+f+' jugadas'} para entrar a la tabla.`; }
+  c.innerHTML = tablaHTML(R, mia, 5) + (frase?`<p class="frase">${frase}</p>`:'') + `<p class="cond nota">Puntos: jugadas por cada millón de habitantes, así compiten parejo.</p>`;
 }
 const linkInvitar = () => location.origin + location.pathname + '?ref=' + codigo + '&src=amigo';
 
@@ -403,6 +470,14 @@ const Q = {
   palabras:{ fun:true, multi:true, allowEmpty:true, title:'Cuáles de estas palabras usás?', help:'Marcá todas las que se te escapan en el día a día.', opts:[
     {v:'laburo', e:'💼', t:'Laburo'}, {v:'chau', e:'👋', t:'Chau'}, {v:'fiaca', e:'😴', t:'Fiaca'}, {v:'facha', e:'😎', t:'Facha'},
     {v:'manyar', e:'🍽️', t:'Manyar'}, {v:'birra', e:'🍺', t:'Birra'}, {v:'yeta', e:'🐈‍⬛', t:'Yeta'}, {v:'capo', e:'👑', t:'Capo'} ]},
+  provincia:{ grid:true, tag:'Duelo de provincias', title:'Por qué provincia jugás?', help:'Tu jugada suma para ella en el ranking.', opts:[
+    {v:'Buenos Aires', t:'Buenos Aires'}, {v:'CABA', t:'CABA'}, {v:'Catamarca', t:'Catamarca'}, {v:'Chaco', t:'Chaco'},
+    {v:'Chubut', t:'Chubut'}, {v:'Córdoba', t:'Córdoba'}, {v:'Corrientes', t:'Corrientes'}, {v:'Entre Ríos', t:'Entre Ríos'},
+    {v:'Formosa', t:'Formosa'}, {v:'Jujuy', t:'Jujuy'}, {v:'La Pampa', t:'La Pampa'}, {v:'La Rioja', t:'La Rioja'},
+    {v:'Mendoza', t:'Mendoza'}, {v:'Misiones', t:'Misiones'}, {v:'Neuquén', t:'Neuquén'}, {v:'Río Negro', t:'Río Negro'},
+    {v:'Salta', t:'Salta'}, {v:'San Juan', t:'San Juan'}, {v:'San Luis', t:'San Luis'}, {v:'Santa Cruz', t:'Santa Cruz'},
+    {v:'Santa Fe', t:'Santa Fe'}, {v:'Santiago del Estero', t:'Santiago del Estero'}, {v:'Tierra del Fuego', t:'Tierra del Fuego'}, {v:'Tucumán', t:'Tucumán'},
+    {v:'exterior', t:'Vivo afuera'} ]},
   region:{ grid:true, tag:'Tus raíces', title:'De qué región de Italia vino tu familia?', help:'Si no sabés, no pasa nada: muchas veces lo descubrimos buscando las actas.', opts:[
     {v:'Calabria', e:'🌶️', t:'Calabria'}, {v:'Sicilia', e:'🍋', t:'Sicilia'}, {v:'Campania', e:'🍕', t:'Campania'}, {v:'Liguria', e:'⚓', t:'Liguria'},
     {v:'Piamonte', e:'⛰️', t:'Piamonte'}, {v:'Véneto', e:'🚣', t:'Véneto'}, {v:'Lombardía', e:'🏙️', t:'Lombardía'}, {v:'Abruzzo', e:'🐑', t:'Abruzzo'},
@@ -470,6 +545,7 @@ let r = {}, hist = [], codigo = '';
 
 function siguiente(){
   for(const k of FUN) if(r[k]===undefined) return k;
+  if(!r.provincia) return 'provincia';
   if(!r.region) return 'region';
   if(r.nombre===undefined) return 'NOMBRE';
   if(!r._inter) return 'INTER';
@@ -540,7 +616,7 @@ const app = $('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setProgress(n){
   $('progress').classList.toggle('hidden', n<=0);
-  const pct = Math.min(100, Math.round(n/9*100));
+  const pct = Math.min(100, Math.round(n/10*100));
   $('progressFill').style.width = pct+'%'; $('progress').setAttribute('aria-valuenow', pct);
 }
 function pantalla(html, mid){
@@ -572,6 +648,7 @@ function intro(){
       <h1>Qué tan<span>tano sos?</span></h1>
       ${REF?`<p class="invited">🇮🇹 Te invitó un amigo: a ver quién de los dos es más tano.</p>`:''}
       <p class="sub">Descubrí de dónde vienen tus raíces y si te corresponde el pasaporte europeo.</p>
+      <p class="duelin">Cuál es la <em>provincia más tana</em> de Argentina? Jugá por la tuya.</p>
       <p class="sub total" id="total" hidden></p>
       <div class="gold" style="margin-top:20px">
         <div class="sheen" aria-hidden="true"></div>
@@ -584,9 +661,11 @@ function intro(){
       </div>
       <button class="btn jugar" type="button" id="start">Jugar</button>
       <p class="dare">Retá a tu familia: el que saca menos paga la pizza 🍕</p>
+      <div id="topIntro" hidden></div>
       <p class="made">Pioneros en ciudadanía italiana desde 2014.</p>
     </section>`, true);
   totalJugadores().then(n=>{ const el=$('total'); if(el && n>=CFG.minTotal){ el.textContent='🇮🇹 Ya jugaron '+n.toLocaleString('es-AR')+' personas'; el.hidden=false; } });
+  ranking().then(R=>{ const el=$('topIntro'); if(el && R.total>=CFG.minRanking && R.tabla.length>=3){ el.innerHTML='<p class="tt">Así va el ranking</p>'+tablaHTML(R,'',3); el.hidden=false; } }).catch(()=>{});
   $('start').onclick = () => { document.body.classList.remove('inicio'); hist.push('intro'); track('inicio'); px('TanometroInicio',{},true); ir(); };
 }
 
@@ -647,7 +726,7 @@ function pregunta(id){
     <div class="opts${q.grid?' grid':''}">
       ${q.opts.map((o,i)=>`
         <button type="button" class="opt" data-i="${i}" ${q.multi?`aria-pressed="${sel.has(o.v)}"`:''}>
-          <span class="em" aria-hidden="true">${o.e}</span>
+          ${o.e?`<span class="em" aria-hidden="true">${o.e}</span>`:''}
           <span class="tx"><span>${esc(o.t)}</span>${o.s?`<span class="sub">${esc(o.s)}</span>`:''}</span>
           ${q.multi?`<span class="chk">${I.checkW}</span>`:''}
         </button>`).join('')}
@@ -693,6 +772,7 @@ function waLink(tipo){
     if(r.datos) L.push('Datos: '+LBL.datos[r.datos]+'.');
   }
   if(regionTxt()||r.nombre) L.push('Mis raíces: '+(regionTxt()||'Italia')+(r.nombre?' (de '+r.nombre+')':'')+'.');
+  if(provTxt()) L.push('Juego por: '+provTxt()+'.');
   L.push('Mi código: '+codigo+' (USD 50 OFF si avanzo con la carpeta consular).');
   if(REF && REF!==codigo) L.push('Me invitó: '+REF);
   L.push('Me cuentan cómo sigo?');
@@ -711,6 +791,7 @@ function dialSVG(){
 
 function resultado(){
   const tipo = tipoResultado(), R = RES[tipo], p = porcentaje(), [t1,t2,frase] = titulo(p);
+  const sumo = !!provTxt() && !votoPrevio();
   live(false);
   setProgress(11);
   pantalla(`
@@ -750,6 +831,18 @@ function resultado(){
       <a class="btn call" href="tel:+${CFG.whatsapp}">${I.phone} Llamanos al 11 7367-4060</a>
     </div>
 
+    <section class="sorteo" style="margin-top:14px">
+      <div class="eyebrow">Duelo de provincias</div>
+      <h3>${provTxt()?(sumo?'Sumaste para ':'Jugás por ')+esc(provTxt()):'Cuál es la provincia más tana?'}</h3>
+      <div id="duelo" aria-live="polite"></div>
+      <div class="stack" style="margin-top:14px">
+        <a class="btn wa" id="inviteWa" href="#" target="_blank" rel="noopener">${I.wa} Mandalo a tu familia</a>
+        <button class="btn ghost" type="button" id="story">${I.story} Subir mi resultado a historias</button>
+        <button class="btn link" type="button" id="copyLink">Copiar mi link</button>
+      </div>
+      <p class="cond" style="margin-top:4px;text-align:center">Mirá cómo va la tabla en <a href="${esc(CFG.instagramUrl)}" target="_blank" rel="noopener" style="color:var(--bronce);font-weight:700">${esc(CFG.instagram)}</a></p>
+    </section>
+
     <section class="card" style="margin-top:14px">
       <span class="pill ${R.pill[0]}">${esc(R.pill[1])}</span>
       <h3>${esc(R.h)}</h3>
@@ -759,38 +852,20 @@ function resultado(){
 
     ${historiaHTML()}
 
-    <section class="sorteo" style="margin-top:14px">
-      <h3>Quién es más tano en tu familia?</h3>
-      <p class="cond" style="margin-top:6px">Mandalo al grupo de la familia: el que saca menos paga la pizza 🍕</p>
-      <div class="stack" style="margin-top:14px">
-        <a class="btn wa" id="inviteWa" href="#" target="_blank" rel="noopener">${I.wa} Desafiar por WhatsApp</a>
-        <button class="btn ghost" type="button" id="copyLink">${I.link} Copiar mi link</button>
-      </div>
-    </section>
-
-    <section class="sorteo" style="margin-top:14px">
-      <h3>Qué región es la más tana?</h3>
-      <p class="cond" style="margin-top:6px">Comentá tu % y tu región en nuestro último Reel. ${regionTxt()?'¡Que gane '+esc(regionTxt())+'! 🔥':'¡A ver quién gana! 🔥'}</p>
-      <div class="stack" style="margin-top:14px">
-        <a class="btn main" href="${esc(CFG.reelUrl||CFG.instagramUrl)}" target="_blank" rel="noopener">${I.ig} Comentar en Instagram</a>
-        <button class="btn ghost" type="button" id="story">${I.story} Subir mi resultado a historias</button>
-      </div>
-      <p class="cond" style="margin-top:12px;text-align:center">Seguinos en <a href="${esc(CFG.instagramUrl)}" target="_blank" rel="noopener" style="color:var(--bronce);font-weight:700">${esc(CFG.instagram)}</a>.</p>
-    </section>
-
     <button class="btn link" type="button" id="again" style="margin-top:6px">Jugar de nuevo</button>
     <p class="fine">El resultado de ciudadanía es orientativo según la Ley 74/2025, confirmada por la Corte Constitucional italiana en 2026, y no reemplaza el análisis de tu caso.</p>`);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=$('arc'); if(a) a.style.strokeDashoffset = String(100-p); }));
   contar($('num'), p);
   raspadita($('tkRes'));
   document.addEventListener('raspado', ()=>{ const w=$('tkWrap'); if(w) w.classList.add('ok'); const b=app.querySelector('#ctaBox a.btn.wa'); if(b){ b.classList.add('pulse'); setTimeout(()=>$('ctaBox').scrollIntoView({behavior:'smooth',block:'center'}),900); } }, {once:true});
-  track('fin', {region: regionTxt()||(r.region||null), pct: p, tipo});
+  track('fin', Object.assign({region: regionTxt()||(r.region||null), pct: p, tipo}, sumo?{provincia: provTxt()}:{})).then(pintarDuelo);
+  if(sumo && !CFG.demo) guardarVoto(provTxt());
   px('CompleteRegistration', {content_name:'Tanometro', status: tipo});
   const wa = app.querySelector('a.btn.wa'); if(wa) wa.addEventListener('click', ()=>{ track('whatsapp',{tipo}); px('Lead',{content_name:'Tanometro'}); });
   const tel = app.querySelector('a.btn.call'); if(tel) tel.addEventListener('click', ()=>{ track('llamada',{tipo}); px('Contact',{}); });
-  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent('Jugué al Tanómetro 🇮🇹 y me salió '+p+'% tano. A vos cuánto te da? El que saca menos paga la pizza 🍕 '+linkInvitar());
+  $('inviteWa').href = 'https://wa.me/?text='+encodeURIComponent((provTxt()?'Sumé para '+provTxt()+' en el duelo de provincias 🇮🇹 ':'Jugué al Tanómetro 🇮🇹 ')+'Me salió '+p+'% tano. '+(provTxt()?'Jugá vos también, a ver si ganamos: ':'A vos cuánto te da? ')+linkInvitar());
   $('inviteWa').addEventListener('click', ()=>track('invitar'));
-  $('copyLink').onclick = async () => { try{ await navigator.clipboard.writeText(linkInvitar()); $('copyLink').innerHTML=I.check+' ¡Link copiado!'; }catch(e){ prompt('Copiá tu link:', linkInvitar()); } };
+  $('copyLink').onclick = async () => { try{ await navigator.clipboard.writeText(linkInvitar()); $('copyLink').textContent='¡Link copiado!'; }catch(e){ prompt('Copiá tu link:', linkInvitar()); } };
   $('again').onclick = intro;
   $('story').onclick = () => historia(p, t1, t2);
 }
@@ -943,8 +1018,8 @@ async function historia(p, t1, t2){
     x.strokeStyle='rgba(201,168,76,.6)'; x.lineWidth=2; x.beginPath(); x.moveTo(250,sy); x.lineTo(500,sy); x.moveTo(580,sy); x.lineTo(830,sy); x.stroke();
     x.fillStyle='#C9A84C'; x.save(); x.translate(cx,sy); x.rotate(Math.PI/4); x.fillRect(-11,-11,22,22); x.restore();
     // desafío
-    x.fillStyle='#F2EBD9'; x.font='600 54px Inter, sans-serif'; x.fillText('Y vos, qué tan tano sos?', cx, sy+100);
-    x.fillStyle='#BFB9A8'; x.font='500 40px Inter, sans-serif'; x.fillText('Jugá y descubrí tus raíces italianas', cx, sy+160);
+    x.fillStyle='#F2EBD9'; x.font='600 54px Inter, sans-serif'; x.fillText(provTxt()?'Juego por '+provTxt():'Y vos, qué tan tano sos?', cx, sy+100);
+    x.fillStyle='#BFB9A8'; x.font='500 40px Inter, sans-serif'; x.fillText(provTxt()?'Y vos, por qué provincia jugás?':'Jugá y descubrí tus raíces italianas', cx, sy+160);
     // link
     x.fillStyle='#C9A84C'; redondeado(x, cx-330, 1705, 660, 110, 55); x.fill();
     x.fillStyle='#1A1F3A'; x.font='700 46px Inter, sans-serif'; x.fillText(CFG.linkTest, cx, 1777);
@@ -973,7 +1048,7 @@ $('back').onclick = () => {
   document.body.classList.remove('inicio');
   if(prev==='_inter'){ delete r._inter; interludio(); return; }
   if(prev==='nombre'){ delete r.nombre; delete r._inter; pantallaNombre(); return; }
-  const orden=['domingo','hablar','palabras','region','nombre','_inter','estado','servicios','familiar'];
+  const orden=['domingo','hablar','palabras','provincia','region','nombre','_inter','estado','servicios','familiar'];
   orden.slice(orden.indexOf(prev)).forEach(k=>{ if(!hist.includes(k)) delete r[k]; });
   pregunta(prev);
 };
