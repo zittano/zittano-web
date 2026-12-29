@@ -10,8 +10,8 @@
 2026-12-24 GALLO (del latin gallus, apodo; sur de Italia: Campania/Avellino, Calabria, Sicilia)
 2026-12-25 LOMBARDI (plural de Lombardo, 'de Lombardia'; muy presente en Campania y Molise, Tocco Caudio/Benevento; fuentes Geneanet, Italianismo/Cognomix, paese.app)
 2026-12-28 MARINO (del latin marinus/Marius, 'del mar'; Calabria, Sicilia y Campania; fuentes Wikipedia y paese.app)
+2026-12-29 BRUNO (del germanico brun, 'oscuro'; todo Italia, fuerte en Piemonte/Torino y el sur; 12do cognome; fuentes surnamesinitaly, it.wikipedia, cognomix)
 # Candidatos (origen verificar antes de usar):
-BRUNO
 RIZZO
 CARUSO
 VITALE
