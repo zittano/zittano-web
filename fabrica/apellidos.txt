@@ -12,7 +12,7 @@
 2026-12-28 MARINO (del latin marinus/Marius, 'del mar'; Calabria, Sicilia y Campania; fuentes Wikipedia y paese.app)
 2026-12-29 BRUNO (del germanico brun, 'oscuro'; todo Italia, fuerte en Piemonte/Torino y el sur; 12do cognome; fuentes surnamesinitaly, it.wikipedia, cognomix)
 2026-12-30 RIZZO (apodo de 'rizzo', pelo rizado; predomina en Sicilia, también Puglia, Campania y Calabria; fuentes surnamesinitaly y paese.app)
+2026-12-31 CARUSO (del siciliano carusu, 'muchacho'; Sicilia primero, luego Campania y Calabria; fuentes Wikipedia, surnamesinitaly y paese.app)
 # Candidatos (origen verificar antes de usar):
-CARUSO
 VITALE
 SANTORO
